@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusApp</title>
+    
+    <link rel="stylesheet" href="style.css"> 
+
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>FocusApp 🧠</h1>
+            <p>Estudio con Bloqueo Inteligente basado en IA</p>
+        </header>
+        
+        <main>
+            <section class="timer-section">
+                <div class="modes">
+                    <button id="pomodoro-mode-btn" class="active">Pomodoro</button>
+                    <button id="short-break-btn">Descanso Corto</button>
+                    <button id="long-break-btn">Descanso Largo</button>
+                </div>
+                
+                <div id="display" class="display">25:00</div>
+                
+                <div class="controls">
+                    <button id="start-btn">Iniciar Sesión</button>
+                    <button id="pause-btn" class="hidden">Pausar</button>
+                    <button id="reset-btn">Reiniciar</button>
+                    <button id="distraction-btn">Intentar Distracción</button>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2>📚 Cargar Material de Estudio</h2>
+                <div class="input-group">
+                    <select id="topic-select">
+                        <option value="Link">Link/URL</option>
+                        <option value="Video">Video de YouTube</option>
+                        <option value="PDF">Documento PDF</option>
+                    </select>
+                    <input type="text" id="topic-name-input" placeholder="Nombre del Tema (Ej: 3 Leyes de Newton)" required>
+                    <input type="url" id="link-input" placeholder="Pega el enlace al material (URL, PDF, Video)">
+                </div>
+                <button id="load-content-btn">Cargar Material y Generar Quiz IA</button>
+                <p id="load-feedback" class="feedback">Carga hasta 3 temas para el quiz.</p>
+                
+                <h3>Temas Cargados:</h3>
+                <ul id="topic-list">
+                    </ul>
+                <button id="clear-topics-btn" class="clear-btn">Limpiar Todos los Temas</button>
+            </section>
+        </main>
+    </div>
+
+    <div id="quiz-overlay" class="quiz-overlay hidden">
+        <div class="quiz-box">
+            <h2 id="quiz-title">Demuestra tu Enfoque</h2>
+            <p id="quiz-counter">Pregunta 1 / 4</p>
+            <p id="quiz-question" class="question-text">¿Cuál es la pregunta?</p>
+            
+            <input type="text" id="quiz-answer" placeholder="Respuesta clave (una palabra o frase corta)" autofocus>
+            
+            <button id="submit-answer-btn">Comprobar Respuesta</button>
+            <p id="quiz-feedback" class="feedback"></p>
+        </div>
+    </div>
+    
+    <script src="script.js"></script> 
+</body>
+</html>
